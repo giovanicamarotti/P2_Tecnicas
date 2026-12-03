@@ -13,18 +13,15 @@ import java.util.List;
  */
 public class CatalogoExemplares {
 
-    private final AcervoLegadoWS legado;
+    private final Acervo acervo;
 
-    public CatalogoExemplares(AcervoLegadoWS legado) {
-        this.legado = legado;
+    public CatalogoExemplares(Acervo acervo) {
+        this.acervo = acervo;
     }
 
     public List<Exemplar> listarDisponiveis() {
         List<Exemplar> disponiveis = new ArrayList<>();
-        for (String[] linha : legado.consultarExemplares()) {
-            Exemplar item = new Exemplar(linha[0], linha[1]);
-            // atencao: aqui so se reconhece a letra maiuscula
-            item.setDisponivel("D".equals(linha[2]));
+        for (Exemplar item : acervo.listarExemplares()) {
             if (item.isDisponivel()) {
                 disponiveis.add(item);
             }

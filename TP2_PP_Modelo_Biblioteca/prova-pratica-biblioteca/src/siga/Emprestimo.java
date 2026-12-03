@@ -19,44 +19,32 @@ public class Emprestimo {
 
     private final Leitor solicitante;
     private final Exemplar item;
+    private EstadoEmprestimo estado;
 
     public Emprestimo(Leitor solicitante, Exemplar item) {
         this.solicitante = solicitante;
         this.item = item;
-        this.situacao = "RESERVADO";
+        this.estado = new Reservado();
     }
 
-    private String situacao;
+    void mudarPara(EstadoEmprestimo novoEstado) {
+        this.estado = novoEstado;
+    }
 
     public String getSituacao() {
-        return situacao;
+        return estado.getNome();
     }
 
     public void emprestar() {
-        if ("RESERVADO".equals(situacao)) {
-            situacao = "EMPRESTADO";
-        } else {
-            throw new IllegalStateException(
-                    "Nao e possivel emprestar em " + situacao + ".");
-        }
+        estado.emprestar(this);
     }
 
     public void restituir() {
-        if ("EMPRESTADO".equals(situacao)) {
-            situacao = "ENCERRADO";
-        } else {
-            throw new IllegalStateException(
-                    "Nao e possivel restituir em " + situacao + ".");
-        }
+        estado.restituir(this);
     }
 
     public void anular() {
-        if ("RESERVADO".equals(situacao)) {
-            situacao = "ENCERRADO";
-        } else {
-            throw new IllegalStateException(
-                    "Nao e possivel anular em " + situacao + ".");
-        }
+        estado.anular(this);
     }
 
     public Leitor getSolicitante() {
