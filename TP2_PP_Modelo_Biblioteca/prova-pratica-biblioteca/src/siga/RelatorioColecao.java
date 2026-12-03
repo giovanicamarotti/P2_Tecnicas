@@ -12,21 +12,14 @@ import java.util.List;
  */
 public class RelatorioColecao {
 
-    private final AcervoLegadoWS legado;
+private final Acervo acervo;
 
-    public RelatorioColecao(AcervoLegadoWS legado) {
-        this.legado = legado;
+    public RelatorioColecao(Acervo acervo) {
+        this.acervo = acervo;
     }
 
     public List<Exemplar> listarTodos() {
-        List<Exemplar> todos = new ArrayList<>();
-        for (String[] linha : legado.consultarExemplares()) {
-            Exemplar item = new Exemplar(linha[0], linha[1]);
-            // aqui a minuscula foi tratada
-            item.setDisponivel("D".equalsIgnoreCase(linha[2]));
-            todos.add(item);
-        }
-        return todos;
+        return acervo.listarExemplares();
     }
 
     public void imprimir() {
